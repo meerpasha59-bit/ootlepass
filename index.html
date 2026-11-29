@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>OotlePass</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>body{font:16px system-ui;max-width:640px;margin:2rem auto;padding:0 1rem}button{padding:.5rem 1rem;margin:.2rem}.card{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0}</style>
+<h1>OotlePass</h1><p>Private memberships on Tari Ootle. <b>Simulation mode</b> (no wallet); live mode uses Sapient on Esmeralda testnet.</p>
+<div class=card><h3>Creator: tiers</h3><div id=tiers></div></div>
+<div class=card><h3>Fan: subscribe</h3><button onclick="sub('Silver')">Subscribe Silver</button><button onclick="sub('Gold')">Subscribe Gold</button><button onclick="cancel()">Cancel &amp; refund</button><p id=m>No membership</p></div>
+<div class=card><h3>Creator: claim</h3><button onclick="tick()">Advance 1 period</button><button onclick="claim()">Claim</button><p id=c>Claimed: 0 tTARI</p></div>
+<div class=card><h3>Gated content</h3><p id=g>Locked 🔒</p></div>
+<script>
+const T={Silver:{price:5,n:3},Gold:{price:20,n:3}};let s=null,elapsed=0,claimed=0;
+tiers.innerHTML=Object.entries(T).map(([k,v])=>`${k}: ${v.price} tTARI / period`).join('<br>');
+function ui(){m.textContent=s?`${s.tier} member, prepaid ${s.vault} tTARI, periods claimed ${s.claimedP}/${s.n}`:'No membership';g.textContent=s&&s.active?'Unlocked: secret post 🔓 (holder proved tier, identity hidden)':'Locked 🔒';c.textContent='Claimed: '+claimed+' tTARI'}
+function sub(t){s={tier:t,vault:T[t].price*T[t].n,n:T[t].n,claimedP:0,active:true,price:T[t].price};elapsed=0;ui()}
+function tick(){elapsed++;if(s&&elapsed>=s.n)s.active=false;ui()}
+function claim(){if(!s)return;const due=Math.min(elapsed,s.n)-s.claimedP;if(due>0){s.claimedP+=due;s.vault-=due*s.price;claimed+=due*s.price}ui()}
+function cancel(){if(!s)return;const r=s.vault;s.vault=0;s.active=false;alert('Refunded '+r+' tTARI');ui()}
+</script>
