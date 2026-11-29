@@ -1,0 +1,24 @@
+[workspace]
+[package]
+name = "ootlepass"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+tari_template_lib = { path = "../tari-ootle/crates/template_lib" }
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = 'abort'
+strip = 'debuginfo'
+
+[dev-dependencies]
+tari_template_test_tooling = { path = "../tari-ootle/crates/template_test_tooling" }
+tari_ootle_transaction = { path = "../tari-ootle/crates/transaction" }
+tari_template_lib_types = { path = "../tari-ootle/crates/template_lib_types" }
